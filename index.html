@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Visor Estereoscópico WebXR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Visor Estereoscópico WebXR</h1>
+    <div class="actions">
+      <button id="btnEnterVR" class="primary">Entrar a VR</button>
+      <button id="btnToggleMode" class="ghost">Modo: SBS</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="group">
+        <div class="row">
+          <div class="col">
+            <label class="label">Ojo izquierdo</label>
+            <input id="fileLeft" type="file" accept="image/*" />
+          </div>
+          <div class="col">
+            <label class="label">Ojo derecho</label>
+            <input id="fileRight" type="file" accept="image/*" />
+          </div>
+        </div>
+        <p class="hint">Carga dos imágenes (L/R). Nada se sube: todo se procesa localmente.</p>
+      </div>
+
+      <div class="group">
+        <label for="zoom">Zoom/escala (m) <span id="zoomVal">1.0</span></label>
+        <input id="zoom" type="range" min="0.3" max="2.5" step="0.01" value="1.0" />
+      </div>
+
+      <div class="group">
+        <label for="parallax">Parallax (px) <span id="parallaxVal">0</span></label>
+        <input id="parallax" type="range" min="-120" max="120" step="1" value="0" />
+        <p class="hint">Desplaza internamente cada ojo (ajusta la convergencia).</p>
+      </div>
+
+      <div class="group">
+        <label for="vAlign">Alineación vertical (px) <span id="vAlignVal">0</span></label>
+        <input id="vAlign" type="range" min="-120" max="120" step="1" value="0" />
+      </div>
+
+      <div class="group row">
+        <label class="check">
+          <input id="swapLR" type="checkbox" />
+          Intercambiar ojos (L ↔ R)
+        </label>
+        <label class="check">
+          <input id="grid" type="checkbox" />
+          Cuadrícula guía
+        </label>
+      </div>
+    </section>
+
+    <section class="viewer">
+      <canvas id="three"></canvas>
+      <div id="sbsOverlay" class="overlay">Vista SBS (sin WebXR)</div>
+    </section>
+  </main>
+
+  <footer class="foot">Hecho Por Daniel Morales ©2025</footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
